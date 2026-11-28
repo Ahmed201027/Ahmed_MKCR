@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://*.supabase.co; media-src 'self' blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="theme-color" content="#0a0d14">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة التحكم — Ahmed_MKCR</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="admin">
+<a class="skip-link" href="#main">تخطي إلى المحتوى</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="assets/logo.svg" alt="" width="38" height="38">
+      <span class="brand-text">
+        <strong data-site-name>Ahmed_MKCR</strong>
+        <small data-site-tagline>مودات ماين كرافت</small>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+      <a class="nav-link" href="index.html">الرئيسية</a>
+      <a class="nav-link" href="index.html#categories">الأقسام</a>
+      <a class="nav-link" href="submit.html" data-auth="in" hidden>ارفع مود</a>
+      <a class="nav-link is-active" href="admin.html" data-role="owner" hidden>لوحة التحكم</a>
+    </nav>
+    <div class="topbar-actions">
+      <a class="btn btn-ghost btn-sm" href="auth.html" data-auth="out">دخول</a>
+      <div class="user-chip" data-auth="in" hidden>
+        <span class="avatar" aria-hidden="true">◈</span>
+        <span class="user-chip-text"><strong data-user-name></strong><small data-user-role></small></span>
+        <button class="icon-btn" type="button" data-logout title="تسجيل الخروج" aria-label="تسجيل الخروج">⎋</button>
+      </div>
+      <button class="icon-btn nav-toggle" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="nav">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap page admin">
+  <div id="adminLoading" class="loading-block">
+    <div class="skeleton skeleton-title"></div>
+    <div class="skeleton skeleton-line"></div>
+    <div class="skeleton skeleton-line short"></div>
+  </div>
+
+  <div id="adminGate" class="empty" hidden>
+    <div class="empty-mark" aria-hidden="true">!</div>
+    <h3 id="gateTitle">لوحة التحكم للمالك بس</h3>
+    <p id="gateText">الحساب ده مش حساب المالك، فمفيش صلاحية للدخول.</p>
+    <p class="muted gate-hint">لو انت المالك وسجلت بنفس إيميلك ولسه مش ظاهر، شغّل استعلام تحديث الرتبة الموجود في README (خطوة 11).</p>
+    <div class="row-btns">
+      <a class="btn btn-primary" href="auth.html?next=admin.html" id="gateLogin">تسجيل دخول</a>
+      <a class="btn btn-ghost" href="index.html">رجوع للرئيسية</a>
+    </div>
+  </div>
+
+  <div id="adminPanel" hidden>
+    <div class="admin-head">
+      <div>
+        <h1>لوحة التحكم</h1>
+        <p class="muted">مراجعة المودات، النشر، والتعديل. أنت المالك الوحيد اللي بيوافق.</p>
+      </div>
+      <div class="admin-head-actions">
+        <span class="pill pill-owner">المالك</span>
+        <button class="btn btn-ghost btn-sm" type="button" id="refreshBtn">تحديث</button>
+      </div>
+    </div>
+
+    <div class="stat-grid" id="statGrid"></div>
+
+    <div class="tabs admin-tabs" role="tablist" aria-label="أقسام اللوحة">
+      <button class="tab is-active" type="button" role="tab" data-tab="pending">بانتظار المراجعة <span class="count" id="pendingCount">0</span></button>
+      <button class="tab" type="button" role="tab" data-tab="posts">كل البوستات</button>
+      <button class="tab" type="button" role="tab" data-tab="categories">الأقسام</button>
+      <button class="tab" type="button" role="tab" data-tab="users">المستخدمين</button>
+    </div>
+
+    <section class="admin-panel" data-panel="pending">
+      <div class="pending-list" id="pendingList"></div>
+      <div class="empty" id="pendingEmpty" hidden>
+        <div class="empty-mark" aria-hidden="true">✓</div>
+        <h3>مفيش حاجة بانتظار المراجعة</h3>
+        <p>كل البوستات اتراجعت.</p>
+      </div>
+    </section>
+
+    <section class="admin-panel" data-panel="posts" hidden>
+      <div class="table-wrap">
+        <table class="table" id="postsTable">
+          <thead>
+            <tr><th>العنوان</th><th>القسم</th><th>الناشر</th><th>الحالة</th><th>التاريخ</th><th>إجراءات</th></tr>
+          </thead>
+          <tbody id="postsBody"></tbody>
+        </table>
+      </div>
+      <div class="empty empty-sm" id="postsEmpty" hidden><p>مفيش بوستات لسه.</p></div>
+    </section>
+
+    <section class="admin-panel" data-panel="categories" hidden>
+      <form class="inline-form" id="catForm">
+        <input id="catName" type="text" maxlength="30" placeholder="اسم قسم جديد" required>
+        <button class="btn btn-primary btn-sm" type="submit">إضافة قسم</button>
+      </form>
+      <div class="cat-list" id="catList"></div>
+    </section>
+
+    <section class="admin-panel" data-panel="users" hidden>
+      <p class="muted">الرتب: المالك (كل الصلاحيات)، أدمن، مشرف، عضو. الموافقة على البوستات للمالك بس في النسخة دي.</p>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>الاسم</th><th>الرتبة</th><th>تاريخ التسجيل</th></tr></thead>
+          <tbody id="usersBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="admin-note">
+      الصلاحيات الحقيقية محفوظة في قاعدة البيانات (RLS)، مش في الصفحة دي. حتى لو حد عدّل الصفحة، قاعدة البيانات هترفض أي عملية مش من المالك.
+    </p>
+  </div>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h3 id="modalTitle">معاينة</h3>
+      <button class="icon-btn" type="button" data-close-modal aria-label="إغلاق">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <p class="footer-note">الموقع مستقل ومش تابع لـ Mojang أو Microsoft. <span class="copy">© <span data-year>2026</span> <span data-site-name>Ahmed_MKCR</span></span></p>
+  </div>
+</footer>
+
+<script src="js/config.js" defer></script>
+<script src="assets/vendor/supabase.js" defer></script>
+<script src="js/demo-backend.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/admin.js" defer></script>
+</body>
+</html>

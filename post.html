@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://*.supabase.co; media-src 'self' blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="theme-color" content="#0a0d14">
+<title>البوست — Ahmed_MKCR</title>
+<meta name="description" content="تفاصيل المود، التحميل المباشر، والتعليقات.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="post">
+<a class="skip-link" href="#main">تخطي إلى المحتوى</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="assets/logo.svg" alt="" width="38" height="38">
+      <span class="brand-text">
+        <strong data-site-name>Ahmed_MKCR</strong>
+        <small data-site-tagline>مودات ماين كرافت</small>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+      <a class="nav-link" href="index.html">الرئيسية</a>
+      <a class="nav-link" href="index.html#categories">الأقسام</a>
+      <a class="nav-link" href="submit.html" data-auth="in" hidden>ارفع مود</a>
+      <a class="nav-link" href="admin.html" data-role="owner" hidden>لوحة التحكم</a>
+    </nav>
+    <div class="topbar-actions">
+      <a class="btn btn-ghost btn-sm" href="auth.html" data-auth="out">دخول</a>
+      <a class="btn btn-primary btn-sm" href="auth.html#register" data-auth="out">حساب جديد</a>
+      <div class="user-chip" data-auth="in" hidden>
+        <span class="avatar" aria-hidden="true">◈</span>
+        <span class="user-chip-text"><strong data-user-name></strong><small data-user-role></small></span>
+        <button class="icon-btn" type="button" data-logout title="تسجيل الخروج" aria-label="تسجيل الخروج">⎋</button>
+      </div>
+      <button class="icon-btn nav-toggle" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="nav">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap page">
+  <nav class="crumbs" aria-label="مسار التنقل">
+    <a href="index.html">الرئيسية</a>
+    <span aria-hidden="true">/</span>
+    <span id="crumbCat">مود</span>
+  </nav>
+
+  <div id="postLoading" class="loading-block">
+    <div class="skeleton skeleton-title"></div>
+    <div class="skeleton skeleton-media"></div>
+    <div class="skeleton skeleton-line"></div>
+    <div class="skeleton skeleton-line short"></div>
+  </div>
+
+  <div id="postError" class="empty" hidden>
+    <div class="empty-mark" aria-hidden="true">!</div>
+    <h3>البوست مش موجود</h3>
+    <p>يمكن اتحذف أو اللينك غلط.</p>
+    <a class="btn btn-primary" href="index.html">رجوع للرئيسية</a>
+  </div>
+
+  <article id="postView" class="post" hidden>
+    <header class="post-head">
+      <div class="post-tags">
+        <span class="badge" id="postCategory"></span>
+        <span class="badge badge-soft" id="postStatus" hidden></span>
+      </div>
+      <h1 id="postTitle"></h1>
+      <div class="post-meta">
+        <span class="meta-item">بواسطة <strong id="postAuthor"></strong></span>
+        <span class="dot"></span>
+        <span class="meta-item" id="postDate"></span>
+        <span class="dot"></span>
+        <span class="meta-item" id="postDownloads"></span>
+      </div>
+    </header>
+
+    <div class="post-gallery" id="postGallery"></div>
+    <div class="post-video" id="postVideo" hidden></div>
+
+    <div class="post-layout">
+      <div class="post-main">
+        <div class="post-body" id="postBody"></div>
+
+        <div class="post-actions">
+          <button class="btn btn-like" type="button" id="likeBtn" aria-pressed="false">
+            <span class="like-icon" aria-hidden="true">♥</span>
+            <span class="like-label">إعجاب</span>
+            <span class="like-count" id="likeCount">0</span>
+          </button>
+          <button class="btn btn-ghost" type="button" id="shareBtn">نسخ الرابط</button>
+        </div>
+
+        <section class="comments" id="comments">
+          <div class="section-head">
+            <h2>التعليقات <span class="muted" id="commentCount"></span></h2>
+          </div>
+          <form class="comment-form" id="commentForm">
+            <textarea id="commentInput" rows="3" maxlength="1000" placeholder="اكتب تعليقك…" aria-label="تعليق جديد"></textarea>
+            <div class="comment-form-foot">
+              <span class="muted" id="commentHint">لازم تسجل دخول عشان تعلّق</span>
+              <button class="btn btn-primary btn-sm" type="submit" id="commentSubmit" disabled>إرسال</button>
+            </div>
+          </form>
+          <div class="comment-list" id="commentList"></div>
+          <div class="empty empty-sm" id="commentsEmpty" hidden>
+            <p>مفيش تعليقات لسه. كن أول واحد.</p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="post-side">
+        <div class="side-card download-card">
+          <h3>تحميل المود</h3>
+          <p class="muted" id="modName">—</p>
+          <p class="mod-size" id="modSize"></p>
+          <a class="btn btn-primary btn-block" id="downloadBtn" href="#" download>تحميل مباشر</a>
+          <p class="side-note">الملف بيتحمّل من تخزين الموقع مباشرة.</p>
+        </div>
+        <div class="side-card">
+          <h3>تفاصيل</h3>
+          <dl class="details">
+            <dt>القسم</dt><dd id="sideCategory">—</dd>
+            <dt>الناشر</dt><dd id="sideAuthor">—</dd>
+            <dt>تاريخ النشر</dt><dd id="sideDate">—</dd>
+            <dt>التحميلات</dt><dd id="sideDownloads">—</dd>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="footer-brand">
+      <img src="assets/logo.svg" alt="" width="32" height="32">
+      <div>
+        <strong data-site-name>Ahmed_MKCR</strong>
+        <p class="muted">مودات ماين كرافت — تحميل مباشر ومراجعة قبل النشر.</p>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="روابط">
+      <a href="index.html">الرئيسية</a>
+      <a href="submit.html">ارفع مود</a>
+      <a href="auth.html">دخول</a>
+    </nav>
+    <p class="footer-note">الموقع مستقل ومش تابع لـ Mojang أو Microsoft. <span class="copy">© <span data-year>2026</span> <span data-site-name>Ahmed_MKCR</span></span></p>
+  </div>
+</footer>
+
+<script src="js/config.js" defer></script>
+<script src="assets/vendor/supabase.js" defer></script>
+<script src="js/demo-backend.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/post.js" defer></script>
+</body>
+</html>

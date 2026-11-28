@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://*.supabase.co; media-src 'self' blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="theme-color" content="#0a0d14">
+<title>Ahmed_MKCR — مودات ماين كرافت</title>
+<meta name="description" content="موقع مودات ماين كرافت: مودات وباقات مختارة، تحميل مباشر، تعليقات، ورفع مودات بعد المراجعة.">
+<meta property="og:title" content="Ahmed_MKCR — مودات ماين كرافت">
+<meta property="og:description" content="مودات وباقات ماين كرافت، تحميل مباشر.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cairo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">تخطي إلى المحتوى</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="assets/logo.svg" alt="" width="38" height="38">
+      <span class="brand-text">
+        <strong data-site-name>Ahmed_MKCR</strong>
+        <small data-site-tagline>مودات ماين كرافت</small>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+      <a class="nav-link is-active" href="index.html">الرئيسية</a>
+      <a class="nav-link" href="#categories">الأقسام</a>
+      <a class="nav-link" href="submit.html" data-auth="in" hidden>ارفع مود</a>
+      <a class="nav-link" href="admin.html" data-role="owner" hidden>لوحة التحكم</a>
+    </nav>
+    <div class="topbar-actions">
+      <a class="btn btn-ghost btn-sm" href="auth.html" data-auth="out">دخول</a>
+      <a class="btn btn-primary btn-sm" href="auth.html#register" data-auth="out">حساب جديد</a>
+      <div class="user-chip" data-auth="in" hidden>
+        <span class="avatar" aria-hidden="true">◈</span>
+        <span class="user-chip-text"><strong data-user-name></strong><small data-user-role></small></span>
+        <button class="icon-btn" type="button" data-logout title="تسجيل الخروج" aria-label="تسجيل الخروج">⎋</button>
+      </div>
+      <button class="icon-btn nav-toggle" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="nav">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <p class="eyebrow">مودات وباقات ماين كرافت</p>
+      <h1>مودات مختارة، <span class="grad">وتحميل مباشر</span></h1>
+      <p class="lead">مودات وباقات جاهزة للتحميل، كل مود بيتراجع قبل النشر. تقدر تبعت مودك، وتستنى الموافقة.</p>
+      <form class="search" id="searchForm" role="search">
+        <span class="search-icon" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 19a8 8 0 100-16 8 8 0 000 16zm10 2l-4.35-4.35"/></svg></span>
+        <input id="searchInput" type="search" name="q" placeholder="ابحث عن مود، باقة، أو فكرة…" autocomplete="off" aria-label="بحث في المودات">
+        <button class="btn btn-primary" type="submit">بحث</button>
+      </form>
+      <div class="hero-stats" id="heroStats">
+        <div class="hero-stat"><strong id="statPosts">—</strong><span>مود منشور</span></div>
+        <div class="hero-stat"><strong id="statComments">—</strong><span>تعليق</span></div>
+        <div class="hero-stat"><strong id="statUsers">—</strong><span>عضو</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="categories">
+    <div class="section-head">
+      <h2>الأقسام</h2>
+      <p class="muted">اختار قسم وشوف المودات اللي فيه</p>
+    </div>
+    <div class="chips" id="categoryChips" role="group" aria-label="الأقسام"></div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2 id="postsTitle">أحدث المودات</h2>
+      <span class="muted" id="postsCount"></span>
+    </div>
+    <div class="grid" id="postsGrid" aria-live="polite"></div>
+    <div class="empty" id="postsEmpty" hidden>
+      <div class="empty-mark" aria-hidden="true">▢</div>
+      <h3>مفيش نتايج</h3>
+      <p>جرّب كلمة بحث تانية أو اختار قسم مختلف.</p>
+      <button class="btn btn-ghost" type="button" id="resetFilters">مسح الفلتر</button>
+    </div>
+    <div class="load-more"><button class="btn btn-ghost" type="button" id="loadMore" hidden>تحميل المزيد</button></div>
+  </section>
+
+  <section class="wrap section how">
+    <div class="section-head"><h2>إزاي الموقع شغال</h2></div>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <h3>سجّل حساب</h3>
+        <p>إيميل وكلمة سر قوية، والدخول آمن ومشفّر.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <h3>ارفع مودك</h3>
+        <p>عنوان، شرح، صور، فيديو، وملف المود. كل حاجة بسحب وإفلات.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <h3>استنى المراجعة</h3>
+        <p>البوست بيتراجع قبل النشر، وبعدها بيظهر للكل مع تحميل مباشر. مودات المالك بتنشر على طول.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section ad-slot" id="adSlot" hidden></section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="footer-brand">
+      <img src="assets/logo.svg" alt="" width="32" height="32">
+      <div>
+        <strong data-site-name>Ahmed_MKCR</strong>
+        <p class="muted">مودات ماين كرافت — تحميل مباشر ومراجعة قبل النشر.</p>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="روابط">
+      <a href="index.html">الرئيسية</a>
+      <a href="submit.html">ارفع مود</a>
+      <a href="auth.html">دخول</a>
+      <a href="404.html">صفحة غير موجودة</a>
+    </nav>
+    <p class="footer-note">الموقع مستقل ومش تابع لـ Mojang أو Microsoft. <span class="copy">© <span data-year>2026</span> <span data-site-name>Ahmed_MKCR</span></span></p>
+  </div>
+</footer>
+
+<script src="js/config.js" defer></script>
+<script src="assets/vendor/supabase.js" defer></script>
+<script src="js/demo-backend.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/home.js" defer></script>
+</body>
+</html>

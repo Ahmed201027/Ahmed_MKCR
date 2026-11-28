@@ -1,0 +1,21 @@
+# ============================================================================
+#  Ahmed_MKCR — الهيدرز الأمنية
+#
+#  الملف ده بيتقرأ تلقائيًا على Cloudflare Pages و Netlify.
+#  على GitHub Pages مش بيتقرأ — استخدم Transform Rules (شوف CLOUDFLARE.md).
+#
+#  ملاحظة: لو غيّرت مصدر الصور أو الفيديو، لازم تعدّل CSP هنا وفي الميتا
+#  في كل صفحة HTML.
+# ============================================================================
+
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://*.supabase.co; media-src 'self' blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  X-XSS-Protection: 0
+  X-Robots-Tag: index, follow

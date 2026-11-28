@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://*.supabase.co; media-src 'self' blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="theme-color" content="#0a0d14">
+<title>تسجيل الدخول — Ahmed_MKCR</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="auth">
+<a class="skip-link" href="#main">تخطي إلى المحتوى</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html">
+      <img class="brand-logo" src="assets/logo.svg" alt="" width="38" height="38">
+      <span class="brand-text">
+        <strong data-site-name>Ahmed_MKCR</strong>
+        <small data-site-tagline>مودات ماين كرافت</small>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+      <a class="nav-link" href="index.html">الرئيسية</a>
+      <a class="nav-link" href="index.html#categories">الأقسام</a>
+      <a class="nav-link" href="submit.html" data-auth="in" hidden>ارفع مود</a>
+      <a class="nav-link" href="admin.html" data-role="owner" hidden>لوحة التحكم</a>
+    </nav>
+    <div class="topbar-actions">
+      <a class="btn btn-ghost btn-sm" href="auth.html" data-auth="out">دخول</a>
+      <a class="btn btn-primary btn-sm" href="auth.html#register" data-auth="out">حساب جديد</a>
+      <div class="user-chip" data-auth="in" hidden>
+        <span class="avatar" aria-hidden="true">◈</span>
+        <span class="user-chip-text"><strong data-user-name></strong><small data-user-role></small></span>
+        <button class="icon-btn" type="button" data-logout title="تسجيل الخروج" aria-label="تسجيل الخروج">⎋</button>
+      </div>
+      <button class="icon-btn nav-toggle" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="nav">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="auth-main">
+  <div class="auth-card card">
+    <div class="auth-head">
+      <h1>أهلًا بيك</h1>
+      <p class="muted">سجّل دخولك، أو اعمل حساب جديد في ثواني.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="دخول أو تسجيل">
+      <button class="tab is-active" type="button" role="tab" id="tabLogin" aria-selected="true" aria-controls="panelLogin">دخول</button>
+      <button class="tab" type="button" role="tab" id="tabRegister" aria-selected="false" aria-controls="panelRegister">حساب جديد</button>
+    </div>
+
+    <section id="panelLogin" role="tabpanel" aria-labelledby="tabLogin">
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginEmail">الإيميل</label>
+          <input id="loginEmail" type="email" autocomplete="username" inputmode="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="loginPassword">كلمة السر</label>
+          <div class="pw-wrap">
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••" required>
+            <button class="pw-toggle" type="button" data-toggle-pw="loginPassword" aria-label="إظهار كلمة السر">👁</button>
+          </div>
+        </div>
+        <div class="form-alert" id="loginAlert" role="alert" hidden></div>
+        <button class="btn btn-primary btn-block" type="submit" id="loginBtn">دخول</button>
+        <p class="form-status" id="loginStatus" role="status" aria-live="polite"></p>
+      </form>
+      <p class="auth-note">لو نسيت كلمة السر، كلم المالك. مفيش استرجاع تلقائي في النسخة دي.</p>
+    </section>
+
+    <section id="panelRegister" role="tabpanel" aria-labelledby="tabRegister" hidden>
+      <form id="registerForm" novalidate>
+        <div class="field">
+          <label for="regName">اسم المستخدم</label>
+          <input id="regName" type="text" autocomplete="nickname" maxlength="24" placeholder="مثال: Ahmed_MC" required>
+          <p class="field-hint">من 3 لـ 24 حرف</p>
+        </div>
+        <div class="field">
+          <label for="regEmail">الإيميل</label>
+          <input id="regEmail" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="regPassword">كلمة السر</label>
+          <div class="pw-wrap">
+            <input id="regPassword" type="password" autocomplete="new-password" placeholder="8 حروف على الأقل، فيها رقم" required>
+            <button class="pw-toggle" type="button" data-toggle-pw="regPassword" aria-label="إظهار كلمة السر">👁</button>
+          </div>
+          <div class="meter" aria-hidden="true"><div class="meter-fill" id="pwMeter"></div></div>
+          <p class="field-hint" id="pwHint">8 حروف على الأقل، وفيهم حرف ورقم.</p>
+        </div>
+        <div class="field">
+          <label for="regPassword2">تأكيد كلمة السر</label>
+          <input id="regPassword2" type="password" autocomplete="new-password" placeholder="اكتبها تاني" required>
+        </div>
+        <div class="form-alert" id="regAlert" role="alert" hidden></div>
+        <button class="btn btn-primary btn-block" type="submit" id="regBtn">إنشاء الحساب</button>
+        <p class="form-status" id="regStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <div class="demo-hint" id="demoHint" hidden>
+      <strong>وضع تجريبي</strong>
+      <p>حساب المالك: <code id="demoOwnerEmail"></code> / <code id="demoOwnerPass"></code></p>
+      <p>حساب مستخدم: <code id="demoUserEmail"></code> / <code id="demoUserPass"></code></p>
+      <p class="muted">ده للتجربة على جهازك بس. بعد ربط Supabase الحسابات الحقيقية هي اللي تشتغل.</p>
+    </div>
+
+    <p class="auth-security">
+      الدخول مشفّر، وكلمة السر مش بتتخزن كنص. المحاولات المتكررة الغلط بتتقفل مؤقتًا.
+    </p>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <p class="footer-note">الموقع مستقل ومش تابع لـ Mojang أو Microsoft. <span class="copy">© <span data-year>2026</span> <span data-site-name>Ahmed_MKCR</span></span></p>
+  </div>
+</footer>
+
+<script src="js/config.js" defer></script>
+<script src="assets/vendor/supabase.js" defer></script>
+<script src="js/demo-backend.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/auth.js" defer></script>
+</body>
+</html>
