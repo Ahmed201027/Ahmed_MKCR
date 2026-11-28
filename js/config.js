@@ -25,6 +25,7 @@ window.SITE_CONFIG = {
     imageMB: 5,
     videoMB: 25,
     modMB: 50,
+    externalMaxMB: 2048,
     imagesPerPost: 6,
     titleMax: 120,
     bodyMax: 8000,

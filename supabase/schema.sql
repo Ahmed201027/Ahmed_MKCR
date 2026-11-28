@@ -165,6 +165,9 @@ create table if not exists public.posts (
   mod_path       text,
   mod_name       text,
   mod_size       bigint not null default 0 check (mod_size >= 0),
+  edition        text not null default 'bedrock' check (edition in ('java', 'bedrock')),
+  external_url   text,
+  video_url      text,
   downloads      int not null default 0,
   likes_count    int not null default 0,
   comments_count int not null default 0,
@@ -175,6 +178,7 @@ create table if not exists public.posts (
 
 create index if not exists posts_status_created_idx on public.posts (status, created_at desc);
 create index if not exists posts_category_idx on public.posts (category_id);
+create index if not exists posts_edition_idx on public.posts (edition, status, created_at desc);
 create index if not exists posts_author_idx on public.posts (author_id);
 
 -- ---------------------------------------------------------------------------
