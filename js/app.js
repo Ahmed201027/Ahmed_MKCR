@@ -724,10 +724,12 @@
       toast("مشكلة في الاتصال بالخادم: " + (err.message || err), "error");
     }
 
+    window.App.booted = true;
     document.dispatchEvent(new CustomEvent("app:ready"));
   }
 
   window.App = {
+    booted: false,
     cfg: CFG,
     demo: DEMO,
     state: state,

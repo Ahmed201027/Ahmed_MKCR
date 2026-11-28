@@ -5,7 +5,7 @@
   var App, $, $$, h;
   var data = { pending: [], posts: [], categories: [], users: [], stats: null };
 
-  document.addEventListener("app:ready", init);
+  if (window.App && window.App.booted) { init(); } else { document.addEventListener("app:ready", init); }
 
   async function init() {
     App = window.App;

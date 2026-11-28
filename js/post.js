@@ -8,7 +8,7 @@
     try { return new URLSearchParams(location.search).get(name) || ""; } catch (e) { return ""; }
   }
 
-  document.addEventListener("app:ready", init);
+  if (window.App && window.App.booted) { init(); } else { document.addEventListener("app:ready", init); }
 
   async function init() {
     var App = window.App;

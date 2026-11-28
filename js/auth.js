@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  document.addEventListener("app:ready", init);
+  if (window.App && window.App.booted) { init(); } else { document.addEventListener("app:ready", init); }
 
   async function init() {
     var App = window.App;
