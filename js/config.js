@@ -13,8 +13,8 @@ window.SITE_CONFIG = {
   /* ---------- Supabase ---------- */
   /* الخطوات: Supabase → Settings → API، والصق الرابط والمفتاح العام هنا.
      سيبهم فاضيين عشان الموقع يشتغل في الوضع التجريبي على جهازك. */
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabaseUrl: "https://xcoqcyopzumvpyznqkqz.supabase.co",
+  supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhjb3FjeW9wenVtdnB5em5xa3F6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NjcyMjIsImV4cCI6MjExMTQ0MzIyMn0.xuAjzVZ5obvnHQZzaOkWeqPRJgYS14jbNdGaXvrgISU",
 
   /* "auto" = وضع تجريبي لو supabaseUrl فاضي، وربط حقيقي لو مليان.
      "off" = ربط حقيقي دايمًا. "on" = تجريبي دايمًا. */
