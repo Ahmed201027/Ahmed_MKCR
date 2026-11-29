@@ -122,6 +122,16 @@
           <p class="muted" id="modName">—</p>
           <p class="mod-size" id="modSize"></p>
           <a class="btn btn-primary btn-block" id="downloadBtn" href="#" download>تحميل مباشر</a>
+          <div id="versionsBox" hidden></div>
+          <form id="addVersionForm" data-role="owner" hidden>
+            <h3>إضافة إصدار جديد</h3>
+            <p><input id="verLabel" maxlength="40" required placeholder="اسم الإصدار (مثال: v0.4.1)"></p>
+            <p><textarea id="verChangelog" maxlength="2000" placeholder="إيه الجديد (اختياري)"></textarea></p>
+            <p>جودة 256x: <input type="file" id="verFile256" accept=".mcaddon,.mcpack,.zip,.jar"></p>
+            <p>جودة 128x: <input type="file" id="verFile128" accept=".mcaddon,.mcpack,.zip,.jar"></p>
+            <p>جودة 16x: <input type="file" id="verFile16" accept=".mcaddon,.mcpack,.zip,.jar"></p>
+            <p><button class="btn btn-primary" type="submit">رفع الإصدار</button></p>
+          </form>
           <a class="btn btn-ghost btn-block" id="videoLink" href="#" target="_blank" rel="noopener" hidden>شوف الفيديو على يوتيوب</a>
           <p class="side-note">الملف بيتحمّل من تخزين الموقع مباشرة.</p>
         </div>
