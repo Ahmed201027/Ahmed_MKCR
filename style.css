@@ -737,3 +737,8 @@ select { appearance: none; background-image: linear-gradient(45deg, transparent 
   border-color: rgba(34, 211, 238, .55);
   background: rgba(34, 211, 238, .08);
 }
+.version-card{border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px;margin:10px 0}
+.version-head{display:flex;gap:8px;align-items:baseline}
+.version-dls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+#addVersionForm{margin-top:14px;border-top:1px solid rgba(255,255,255,.12);padding-top:10px}
+#addVersionForm input[type=text],#addVersionForm textarea{width:100%}
