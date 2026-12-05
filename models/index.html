@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0a0d14">
+<title>مجسمات مآثر مصر — Ahmed_MKCR</title>
+<meta name="description" content="ثلاثة مجسمات ماين كرافت للهرم الأكبر ومنارة الإسكندرية وصالة أعمدة الكرنك، بملفات جافا وبيدروك وطباعة.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="models.css">
+</head>
+<body class="m3d">
+<header class="m3d-bar">
+  <div class="m3d-bar-in">
+    <a class="m3d-brand" href="index.html">
+      <img src="../assets/logo.svg" alt="" width="34" height="34">
+      <span>مجسمات 3D<small>مآثر مصرية بماين كرافت</small></span>
+    </a>
+    <nav class="m3d-nav" aria-label="التنقل">
+      <a href="index.html" class="is-active">المجسمات</a>
+      <a href="../index.html">الموقع الرئيسي</a>
+    </nav>
+  </div>
+</header>
+
+<main class="m3d-wrap">
+  <p class="m3d-eyebrow">مجسمات ماين كرافت</p>
+  <h1>مجسمات مآثر مصر</h1>
+  <p class="m3d-lead">ثلاثة مجسمات كاملة للهرم الأكبر ومنارة الإسكندرية وصالة أعمدة الكرنك، بملفات جافا وبيدروك وملفات طباعة. كل ملف 10 ميجا أو أكثر.</p>
+
+  <div class="m3d-grid">
+      <a class="m3d-card" href="pyramid.html">
+        <img src="img/pyramid-thumb.png" alt="الهرم الأكبر بقشرته البيضاء والهرم الصغير بجانبه" loading="lazy">
+        <span class="m3d-card-title">الهرم الأكبر بالجيزة</span>
+        <span class="m3d-card-sub">قشرة كاملة ونصف مفتوح على الغرف</span>
+      </a>
+      <a class="m3d-card" href="pharos.html">
+        <img src="img/pharos-thumb.png" alt="منارة الإسكندرية على رصيف الجزيرة" loading="lazy">
+        <span class="m3d-card-title">منارة الإسكندرية</span>
+        <span class="m3d-card-sub">الأبراج الثلاثة والنار فوقها</span>
+      </a>
+      <a class="m3d-card" href="karnak.html">
+        <img src="img/karnak-thumb.png" alt="صالة الأعمدة الكبرى بالكرنك من أعلى" loading="lazy">
+        <span class="m3d-card-title">صالة الأعمدة الكبرى بالكرنك</span>
+        <span class="m3d-card-sub">٦٨ عمودًا بتيجان بردية</span>
+      </a>
+  </div>
+
+  <section>
+    <h2>الملفات اللي جوه كل حزمة</h2>
+    <ul class="m3d-rows">
+      <li><b>model.glb</b><span>المجسم الكامل. يفتح في Blender و Windows 3D Viewer وأي عارض ثلاثي الأبعاد.</span></li>
+      <li><b>print.stl</b><span>للطباعة ثلاثية الأبعاد، مثلثات بس من غير ألوان. يفتح في Cura و PrusaSlicer و Bambu Studio.</span></li>
+      <li><b>print.3mf</b><span>نفس شكل الطباعة، بس ملف 3MF مضغوط وأخف.</span></li>
+      <li><b>java-structure.nbt</b><span>تركيبة ماين كرافت جافا.</span></li>
+      <li><b>bedrock.mcstructure</b><span>تركيبة ماين كرافت بيدروك، بمقاس اللعبة.</span></li>
+      <li><b>اقرأني.txt</b><span>نفس الشرح ده مكتوب جوه الحزمة.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>طريقة التركيب بالتفصيل</h2>
+    <p><b>جافا:</b> فك الحزمة وحط ملف java-structure.nbt جوه datapack في المسار <span dir="ltr">data/أي اسم/structure/اسم الملف.nbt</span>، وبعدها في اللعبة استخدم بلوك التركيب (Structure Block) واختار Load واكتب اسم الملف من غير .nbt.</p>
+    <p><b>بيدروك:</b> فك الحزمة وحط ملف bedrock.mcstructure في مجلد structures جوه مجلد العالم، وبعدها بلوك التركيب في وضع Load. على أندرويد المجلد غالبًا تحت <span dir="ltr">games/com.mojang/minecraftWorlds/اسم العالم/structures</span>.</p>
+  </section>
+
+  <div class="m3d-note">اضغط على أي مجسم تفتح صفحته: عارض ثلاثي الأبعاد تدوّره وتكبّره، وعدد المثلثات، وصيغ جافا وبيدروك والطباعة، وتحميل الحزمة.</div>
+</main>
+
+<footer class="m3d-foot">
+  <div class="m3d-foot-in">
+    <span>مجسمات من صنع الحساب، وكل ملفاتها جاهزة في الحزم.</span>
+    <span><a href="../index.html">Ahmed_MKCR</a> · <a href="index.html">كل المجسمات</a></span>
+  </div>
+</footer>
+<script src="viewer.js" defer></script>
+</body>
+</html>
