@@ -495,9 +495,9 @@
               h('a', { class: 'mod-link', href: 'game.html?id=' + encodeURIComponent(g.id), target: '_blank', rel: 'noopener' }, 'افتح المعاينة')
             ),
             h('div', { class: 'mod-actions' },
-              h('button', { class: 'btn btn-primary btn-sm', type: 'button', on: { click: function () { act(g.id, 'approved'); } } }, 'موافقة'),
-              h('button', { class: 'btn btn-ghost btn-sm', type: 'button', on: { click: function () { act(g.id, 'rejected'); } } }, 'رفض'),
-              h('button', { class: 'btn btn-ghost btn-sm danger', type: 'button', on: { click: function () { del(g.id); } } }, 'حذف')
+              h('button', { class: 'btn btn-primary btn-sm', type: 'button', onclick: function () { act(g.id, 'approved'); } }, 'موافقة'),
+              h('button', { class: 'btn btn-ghost btn-sm', type: 'button', onclick: function () { act(g.id, 'rejected'); } }, 'رفض'),
+              h('button', { class: 'btn btn-ghost btn-sm danger', type: 'button', onclick: function () { del(g.id); } }, 'حذف')
             )
           );
           list.appendChild(row);
