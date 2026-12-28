@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://*.supabase.co; media-src 'self' blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; font-src 'self'; frame-src blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="theme-color" content="#0a0d14">
+<meta name="robots" content="noindex, nofollow">
+<title>مراجعة الألعاب — Ahmed_MKCR</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=4">
+<link rel="stylesheet" href="games.css?v=1">
+</head>
+<body data-page="games-moderation">
+<a class="skip-link" href="#main">تخطي إلى المحتوى</a>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../index.html">
+      <img class="brand-logo" src="../assets/logo.svg" alt="" width="38" height="38">
+      <span class="brand-text">
+        <strong data-site-name>Ahmed_MKCR</strong>
+        <small data-site-tagline>مودات ماين كرافت</small>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+      <a class="nav-link" href="../index.html">الرئيسية</a>
+      <a class="nav-link" href="index.html">ألعاب</a>
+      <a class="nav-link" href="../models/index.html">مجسمات 3D</a>
+      <a class="nav-link is-active" href="moderation.html" data-role="staff" hidden>مراجعة الألعاب</a>
+    </nav>
+    <div class="topbar-actions">
+      <a class="btn btn-ghost btn-sm" href="../auth.html" data-auth="out">دخول</a>
+      <div class="user-chip" data-auth="in" hidden>
+        <span class="avatar" aria-hidden="true">◈</span>
+        <span class="user-chip-text"><strong data-user-name></strong><small data-user-role></small></span>
+        <button class="icon-btn" type="button" data-logout title="تسجيل الخروج" aria-label="تسجيل الخروج">⎋</button>
+      </div>
+      <button class="icon-btn nav-toggle" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="nav">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="g-wrap">
+  <div class="g-hero">
+    <p class="g-eyebrow">فريق الإدارة</p>
+    <h1>مراجعة الألعاب والتطبيقات</h1>
+    <p class="g-lead">كل اللي اترفع ولسه مش منشور. الموافقة بتنشره على طول، والرفض بيسيبه مخفي.</p>
+  </div>
+
+  <div class="g-empty" id="modGate" hidden>
+    <div class="g-empty-mark" aria-hidden="true">!</div>
+    <h3>الصفحة دي لفريق الإدارة بس</h3>
+    <p>سجّل دخول بحساب المالك أو الأدمن أو المشرف.</p>
+    <p class="g-cta"><a class="btn btn-primary" href="../auth.html?next=games/moderation.html">تسجيل الدخول</a></p>
+  </div>
+
+  <div id="modPanel" hidden>
+    <div class="g-bar">
+      <button class="btn btn-ghost" type="button" id="modRefresh">تحديث</button>
+      <span class="g-count">الطابور تحت</span>
+    </div>
+    <div id="modList" aria-live="polite"></div>
+    <div class="g-empty" id="modEmpty" hidden>
+      <div class="g-empty-mark" aria-hidden="true">✓</div>
+      <p>مفيش حاجة بانتظار المراجعة.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <p>© <span data-year></span> <span data-site-name>Ahmed_MKCR</span> — كل الحقوق محفوظة.</p>
+    <nav class="footer-nav" aria-label="روابط">
+      <a href="../index.html">المودات</a>
+      <a href="index.html">الألعاب</a>
+      <a href="../privacy.html">الخصوصية</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../js/config.js"></script>
+<script src="../assets/vendor/supabase.js"></script>
+<script src="../js/app.js"></script>
+<script src="games.js?v=1"></script>
+</body>
+</html>
