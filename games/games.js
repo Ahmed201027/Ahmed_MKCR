@@ -266,7 +266,15 @@
     if (!id) { box.replaceChildren(emptyBox('مفيش لعبة محددة.')); return; }
     (async function () {
       var g;
-      try { g = await getGame(id); } catch (e) { box.replaceChildren(emptyBox('حصلت مشكلة في التحميل.')); return; }
+      try {
+        g = await Promise.race([
+          getGame(id),
+          new Promise(function (_, rej) { setTimeout(function () { rej(new Error('timeout 8s')); }, 8000); })
+        ]);
+      } catch (e) {
+        box.replaceChildren(emptyBox('حصلت مشكلة في التحميل: ' + (e && e.message ? e.message : e)));
+        return;
+      }
       if (!g) { box.replaceChildren(emptyBox('اللعبة مش موجودة أو مش منشورة.')); return; }
       document.title = g.title + ' — ألعاب';
 
