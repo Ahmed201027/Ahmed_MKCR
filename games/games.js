@@ -529,7 +529,7 @@
 
   var page = document.body.getAttribute('data-page') || '';
   if (page === 'games') pageHome();
-  else if (page === 'game') pageGame();
+  else if (page === 'game') { if (window.App && App.booted) pageGame(); else document.addEventListener('app:ready', pageGame, { once: true }); }
   else if (page === 'games-submit') pageSubmit();
   else if (page === 'games-moderation') pageModeration();
 
