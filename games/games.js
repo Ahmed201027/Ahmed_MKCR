@@ -1,5 +1,7 @@
 (function () {
   'use strict';
+  window.addEventListener('error', function (e) { window.__gErr = (e.message || '') + ' @' + (e.lineno || 0); });
+  window.addEventListener('unhandledrejection', function (e) { window.__gErr = 'rej:' + ((e.reason && e.reason.message) || e.reason); });
 
   var cfg = window.SITE_CONFIG || {};
   var client = null;
@@ -261,10 +263,12 @@
   }
 
   function pageGame() {
+    window.__pg = 'enter';
     var id = new URLSearchParams(location.search).get('id');
     var box = $('#gameBox');
     if (!id) { box.replaceChildren(emptyBox('مفيش لعبة محددة.')); return; }
     (async function () {
+      window.__pg = 'fetch';
       var g;
       try {
         g = await Promise.race([
@@ -276,6 +280,7 @@
         return;
       }
       if (!g) { box.replaceChildren(emptyBox('اللعبة مش موجودة أو مش منشورة.')); return; }
+      window.__pg = 'fetched';
       document.title = g.title + ' — ألعاب';
 
       var cover = g.cover ? h('img', { class: 'g-cover', src: g.cover, alt: '' }) : null;
