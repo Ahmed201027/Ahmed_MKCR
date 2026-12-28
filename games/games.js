@@ -329,7 +329,7 @@
       var pending = g.status !== 'approved' ? h('p', { class: 'g-note' }, g.status === 'pending' ? 'الحاجة دي لسه بانتظار المراجعة، مش ظاهرة للناس.' : 'الحاجة دي مرفوضة.') : null;
 
       try {
-      box.replaceChildren(
+      var parts = [
         h('div', { class: 'g-head' },
           h('div', { class: 'g-head-text' },
             h('p', { class: 'g-eyebrow' }, g.kind === 'app' ? 'تطبيق' : 'لعبة'),
@@ -349,7 +349,8 @@
         h('p', { class: 'g-desc' }, g.description),
         shots,
         h('p', { class: 'g-note' }, 'لو اللعبة مش بتفتح، جرّب متصفح تاني أو حدّثه. الألعاب بتشتغل من غير أي تثبيت.')
-      );
+      ];
+      box.replaceChildren.apply(box, parts.filter(function (x) { return x != null; }));
       } catch (err) { console.error(err); box.replaceChildren(emptyBox('حصلت مشكلة في عرض الصفحة: ' + (err && err.message ? err.message : err))); }
     })();
   }
