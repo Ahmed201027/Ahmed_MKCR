@@ -329,6 +329,17 @@
 
       var pending = g.status !== 'approved' ? h('p', { class: 'g-note' }, g.status === 'pending' ? 'الحاجة دي لسه بانتظار المراجعة، مش ظاهرة للناس.' : 'الحاجة دي مرفوضة.') : null;
 
+      if (App.isStaff && App.isStaff()) {
+        var delBtn = h('button', { class: 'btn btn-ghost danger', type: 'button' }, 'حذف');
+        delBtn.addEventListener('click', async function () {
+          if (!confirm('تحذف الحاجة دي نهائيًا؟')) return;
+          delBtn.disabled = true;
+          try { await removeGame(g.id); toast('اتمسحت'); location.href = 'index.html'; }
+          catch (err) { delBtn.disabled = false; toast('الحذف فشل: ' + (err && err.message ? err.message : err), 'error'); }
+        });
+        actions.appendChild(delBtn);
+      }
+
       try {
       var parts = [
         h('div', { class: 'g-head' },
