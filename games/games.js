@@ -315,6 +315,7 @@
 
       var pending = g.status !== 'approved' ? h('p', { class: 'g-note' }, g.status === 'pending' ? 'الحاجة دي لسه بانتظار المراجعة، مش ظاهرة للناس.' : 'الحاجة دي مرفوضة.') : null;
 
+      try {
       box.replaceChildren(
         h('div', { class: 'g-head' },
           h('div', { class: 'g-head-text' },
@@ -336,6 +337,7 @@
         shots,
         h('p', { class: 'g-note' }, 'لو اللعبة مش بتفتح، جرّب متصفح تاني أو حدّثه. الألعاب بتشتغل من غير أي تثبيت.')
       );
+      } catch (err) { console.error(err); box.replaceChildren(emptyBox('حصلت مشكلة في عرض الصفحة: ' + (err && err.message ? err.message : err))); }
     })();
   }
 
