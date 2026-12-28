@@ -148,16 +148,27 @@
     return r.data.id;
   }
 
+  async function ensureSession() {
+    var s = await db().auth.getSession();
+    if (s && s.data && s.data.session) return;
+    try { await db().auth.refreshSession(); } catch (e) { /* ignore */ }
+  }
+
   async function setStatus(id, status, note) {
+    await ensureSession();
     var patch = { status: status, review_note: note || null };
     if (status === 'approved') patch.published_at = new Date().toISOString();
-    var r = await db().from('games').update(patch).eq('id', id);
+    var r = await db().from('games').update(patch).eq('id', id).select('id,status');
     if (r.error) throw r.error;
+    if (!r.data || !r.data.length) throw new Error('مش مسموح بالتعديل ده (الصلاحية اترفضت)');
+    return r.data[0];
   }
 
   async function removeGame(id) {
-    var r = await db().from('games').delete().eq('id', id);
+    await ensureSession();
+    var r = await db().from('games').delete().eq('id', id).select('id');
     if (r.error) throw r.error;
+    if (!r.data || !r.data.length) throw new Error('مش مسموح بالحذف');
   }
 
   async function bumpDownloads(id) {
