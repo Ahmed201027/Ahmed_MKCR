@@ -1,0 +1,140 @@
+/* games.css — قسم الألعاب والتطبيقات. بيتبني فوق style.css الأساسي. */
+
+.g-wrap { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+
+/* ---------- هيدر الصفحة ---------- */
+.g-hero {
+  padding: 38px 0 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
+  margin-bottom: 22px;
+}
+.g-eyebrow { color: #8ea0b8; font-size: 13px; letter-spacing: .4px; margin: 0 0 8px; }
+.g-hero h1 { font-size: clamp(26px, 4vw, 40px); margin: 0 0 10px; line-height: 1.25; }
+.g-hero h1 span { color: #6ea8fe; }
+.g-lead { color: #9fb0c6; max-width: 640px; margin: 0 0 18px; line-height: 1.8; }
+
+/* ---------- بحث وفلتر ---------- */
+.g-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 0 0 18px; }
+.g-search { display: flex; gap: 8px; flex: 1 1 320px; }
+.g-search input {
+  flex: 1; min-width: 0; padding: 11px 14px; border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .04);
+  color: inherit; font: inherit;
+}
+.g-search input:focus { outline: 2px solid rgba(110, 168, 254, .5); outline-offset: 1px; }
+.g-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.g-chip {
+  border: 1px solid rgba(255, 255, 255, .12); background: transparent; color: inherit;
+  padding: 8px 14px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 14px;
+}
+.g-chip:hover { border-color: rgba(110, 168, 254, .55); }
+.g-chip.is-active { background: rgba(110, 168, 254, .16); border-color: #6ea8fe; color: #cfe0ff; }
+
+/* ---------- شبكة الكروت ---------- */
+.g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.g-card {
+  display: flex; flex-direction: column; overflow: hidden; border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, .09); background: rgba(255, 255, 255, .03);
+  transition: transform .15s ease, border-color .15s ease;
+}
+.g-card:hover { transform: translateY(-2px); border-color: rgba(110, 168, 254, .45); }
+.g-card-media { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #0f1520; }
+.g-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.g-card-fallback {
+  display: grid; place-items: center; height: 100%; color: #6d7f96; font-size: 14px;
+  background: repeating-linear-gradient(45deg, #101722, #101722 10px, #121a27 10px, #121a27 20px);
+}
+.g-badge {
+  position: absolute; inset-inline-start: 10px; top: 10px; padding: 4px 9px; border-radius: 999px;
+  background: rgba(6, 10, 18, .78); border: 1px solid rgba(255, 255, 255, .16);
+  font-size: 12px; color: #d7e3f5;
+}
+.g-card-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.g-card-title { font-size: 16px; margin: 0; line-height: 1.45; }
+.g-card-title a { color: inherit; text-decoration: none; }
+.g-card-title a:hover { color: #9cc3ff; }
+.g-card-text { margin: 0; color: #93a4ba; font-size: 13px; line-height: 1.7; }
+.g-card-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; color: #7e8fa5; font-size: 12px; }
+.g-dot { width: 3px; height: 3px; border-radius: 50%; background: #4d5c72; display: inline-block; }
+.g-card-stats {
+  margin-top: auto; display: flex; justify-content: space-between; gap: 8px;
+  color: #8fa2b9; font-size: 12px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .06);
+}
+
+/* ---------- حالات ---------- */
+.g-empty { text-align: center; padding: 46px 18px; color: #93a4ba; }
+.g-empty-mark { font-size: 30px; color: #3d4b60; margin-bottom: 8px; }
+.g-more { display: flex; justify-content: center; padding: 26px 0 10px; }
+.g-count { color: #7e8fa5; font-size: 13px; }
+.g-toast {
+  position: fixed; inset-inline: 0; bottom: 22px; margin: auto; width: max-content; max-width: 90vw;
+  background: #16202f; border: 1px solid rgba(255, 255, 255, .16); color: #e6eefb;
+  padding: 10px 16px; border-radius: 10px; z-index: 99; font-size: 14px;
+}
+
+/* ---------- صفحة اللعبة ---------- */
+.g-head { display: grid; grid-template-columns: 1fr 320px; gap: 22px; align-items: start; margin-bottom: 18px; }
+.g-head h1 { margin: 4px 0 10px; font-size: clamp(24px, 3.4vw, 34px); }
+.g-cover { width: 100%; border-radius: 14px; border: 1px solid rgba(255, 255, 255, .1); display: block; }
+.g-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; color: #8fa2b9; font-size: 13px; margin: 0; }
+.g-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 14px 0; }
+.g-hint { color: #8496ac; font-size: 13px; margin: 0; }
+.g-note {
+  color: #c9a45c; background: rgba(201, 164, 92, .08); border: 1px solid rgba(201, 164, 92, .25);
+  padding: 10px 14px; border-radius: 10px; font-size: 13px; line-height: 1.7;
+}
+.g-desc { line-height: 1.9; color: #c6d2e2; white-space: pre-wrap; }
+.g-shots { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; margin: 16px 0; }
+.g-shots img { height: 150px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .08); }
+.g-stage { margin: 16px 0; }
+.g-frame {
+  width: 100%; height: min(70vh, 620px); border-radius: 12px; border: 1px solid rgba(255, 255, 255, .12);
+  background: #05080d; display: block;
+}
+
+/* ---------- الرفع ---------- */
+.g-form { display: grid; gap: 16px; max-width: 760px; }
+.g-field { display: grid; gap: 6px; }
+.g-field label { font-size: 14px; color: #c3d0e1; }
+.g-field input[type="text"], .g-field input[type="url"], .g-field textarea, .g-field select {
+  padding: 11px 13px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .12);
+  background: rgba(255, 255, 255, .04); color: inherit; font: inherit; width: 100%;
+}
+.g-field textarea { min-height: 140px; resize: vertical; line-height: 1.8; }
+.g-field small { color: #7e8fa5; font-size: 12px; }
+.g-kind { display: flex; gap: 10px; flex-wrap: wrap; }
+.g-kind label {
+  display: flex; gap: 8px; align-items: center; padding: 10px 14px; border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, .12); cursor: pointer;
+}
+.g-kind label:has(input:checked) { border-color: #6ea8fe; background: rgba(110, 168, 254, .1); }
+.g-file-row { color: #9fb0c6; font-size: 13px; }
+.g-progress { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.g-progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #6ea8fe, #8ad0ff); transition: width .25s ease; }
+.g-status { color: #9fb0c6; font-size: 13px; min-height: 20px; }
+
+/* ---------- المراجعة ---------- */
+.mod-row {
+  display: grid; grid-template-columns: 96px 1fr auto; gap: 14px; align-items: center;
+  padding: 12px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .08);
+  background: rgba(255, 255, 255, .03); margin-bottom: 10px;
+}
+.mod-thumb { width: 96px; height: 58px; object-fit: cover; border-radius: 8px; background: #101722; }
+.mod-thumb-empty { display: grid; place-items: center; color: #4d5c72; }
+.mod-body { display: grid; gap: 4px; min-width: 0; }
+.mod-meta { color: #8496ac; font-size: 12px; }
+.mod-link { color: #8ab4ff; font-size: 12px; text-decoration: none; }
+.mod-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.danger { border-color: rgba(255, 110, 110, .4); color: #ffb4b4; }
+
+@media (max-width: 820px) {
+  .g-head { grid-template-columns: 1fr; }
+  .g-cover { max-width: 420px; }
+  .mod-row { grid-template-columns: 72px 1fr; }
+  .mod-actions { grid-column: 1 / -1; }
+}
+
+.g-back { margin: 18px 0 0; }
+.g-back a { color: #8ab4ff; text-decoration: none; }
+.g-cta { margin-top: 14px; }
+.g-agree { display: flex; gap: 10px; align-items: center; justify-content: flex-start; }
