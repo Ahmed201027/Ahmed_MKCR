@@ -129,7 +129,13 @@
     var uScale = gl.getUniformLocation(prog, 'uScale');
 
     var mesh = null, vao = null, count = 0;
-    var st = { yaw: 35, pitch: 22, dist: 1, spin: true, dragging: false, lx: 0, ly: 0 };
+    var startYaw = 35;
+    var hostEl = document.querySelector('.m3d-viewer');
+    if (hostEl && hostEl.getAttribute('data-yaw')) {
+      var ya = parseFloat(hostEl.getAttribute('data-yaw'));
+      if (!isNaN(ya)) startYaw = ya;
+    }
+    var st = { yaw: startYaw, pitch: 22, dist: 1, spin: true, dragging: false, lx: 0, ly: 0 };
 
     fetch(slug + '-viewer.glb').then(function (r) {
       if (!r.ok) throw new Error('http ' + r.status);
