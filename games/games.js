@@ -284,9 +284,10 @@
       document.title = g.title + ' — ألعاب';
 
       var cover = g.cover ? h('img', { class: 'g-cover', src: g.cover, alt: '' }) : null;
-      var shots = h('div', { class: 'g-shots' }, g.shots.map(function (s) {
-        return h('img', { src: s, alt: '', loading: 'lazy' });
-      }));
+      var shots = h('div', { class: 'g-shots' });
+      g.shots.forEach(function (s) {
+        shots.appendChild(h('img', { src: s, alt: '', loading: 'lazy' }));
+      });
 
       var actions = h('div', { class: 'g-actions' });
       var stage = h('div', { class: 'g-stage', hidden: true });
