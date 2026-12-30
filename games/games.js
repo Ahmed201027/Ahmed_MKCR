@@ -196,7 +196,7 @@
       ),
       h('div', { class: 'g-card-stats' },
         h('span', {}, '⬇ ' + fmtNum(g.downloads)),
-        h('span', {}, g.kind === 'app' ? fmtSize(g.fileSize) : 'يلعب في المتصفح')
+        h('span', {}, g.fileSize > 0 ? fmtSize(g.fileSize) : 'يلعب في المتصفح')
       )
     );
     return h('article', { class: 'g-card' }, media, body);
@@ -292,7 +292,7 @@
       var actions = h('div', { class: 'g-actions' });
       var stage = h('div', { class: 'g-stage', hidden: true });
 
-      if (g.kind === 'game') {
+      if (g.code) {
         var playBtn = h('button', { class: 'btn btn-primary', type: 'button' }, '▶ العب دلوقتي');
         playBtn.addEventListener('click', function () {
           if (!g.code) { toast('ملف اللعبة مش موجود', 'error'); return; }
@@ -315,8 +315,9 @@
           window.addEventListener('beforeunload', function () { URL.revokeObjectURL(url); }, { once: true });
         });
         actions.appendChild(playBtn);
-      } else {
-        var dl = h('a', { class: 'btn btn-primary', href: appUrl(g.filePath), download: g.fileName || true, rel: 'noopener' }, '⬇ نزّل التطبيق');
+      }
+      if (g.filePath) {
+        var dl = h('a', { class: 'btn btn-primary', href: appUrl(g.filePath), download: g.fileName || true, rel: 'noopener' }, g.kind === 'app' ? '⬇ نزّل التطبيق' : '⬇ نزّل اللعبة (APK)');
         dl.addEventListener('click', function () {
           bumpDownloads(g.id);
           g.downloads += 1;
@@ -324,7 +325,7 @@
           if (dEl) dEl.textContent = fmtNum(g.downloads);
         });
         actions.appendChild(dl);
-        actions.appendChild(h('span', { class: 'g-hint' }, (g.fileName || 'ملف التطبيق') + ' — ' + fmtSize(g.fileSize)));
+        actions.appendChild(h('span', { class: 'g-hint' }, (g.fileName || (g.kind === 'app' ? 'ملف التطبيق' : 'ملف اللعبة')) + ' — ' + fmtSize(g.fileSize)));
       }
 
       var pending = g.status !== 'approved' ? h('p', { class: 'g-note' }, g.status === 'pending' ? 'الحاجة دي لسه بانتظار المراجعة، مش ظاهرة للناس.' : 'الحاجة دي مرفوضة.') : null;
